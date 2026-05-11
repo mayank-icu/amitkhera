@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Block system path
+Disallow: /cgi-bin/
+
+Sitemap: https://amitkheraphotography.in/sitemap.xml
