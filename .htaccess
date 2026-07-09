@@ -7,3 +7,24 @@ RewriteRule ^(.*)$ https://amitkheraphotography.in/$1 [R=301,L]
 
 # Normalize duplicate homepage path
 RewriteRule ^index\.html$ / [R=301,L]
+
+# 301 Redirects mapping old generic SEO pages to new highly optimized ones
+RewriteRule ^wedding/?$ /best-wedding-photographer-dehradun [R=301,L]
+RewriteRule ^wedding\.html$ /best-wedding-photographer-dehradun [R=301,L]
+RewriteRule ^maternity/?$ /maternity-photoshoot-dehradun [R=301,L]
+RewriteRule ^maternity\.html$ /maternity-photoshoot-dehradun [R=301,L]
+RewriteRule ^pre-wedding/?$ /pre-wedding-shoot-dehradun [R=301,L]
+RewriteRule ^pre-wedding\.html$ /pre-wedding-shoot-dehradun [R=301,L]
+RewriteRule ^photo-studio-dehradun/?$ /photo-studio-near-me-dehradun [R=301,L]
+RewriteRule ^photo-studio-dehradun\.html$ /photo-studio-near-me-dehradun [R=301,L]
+RewriteRule ^photographer-in-dehradun/?$ /best-photographers-dehradun [R=301,L]
+RewriteRule ^photographer-in-dehradun\.html$ /best-photographers-dehradun [R=301,L]
+
+# Remove .html extension globally (301 redirect direct .html requests to extensionless)
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^.]+)\.html\ HTTP
+RewriteRule ^([^.]+)\.html$ /$1 [R=301,L]
+
+# Map extensionless URLs internally back to .html so the server can find the actual files
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.*)$ $1.html [NC,L]
